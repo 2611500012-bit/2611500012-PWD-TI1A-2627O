@@ -39,4 +39,7 @@
 - Menambahkan `require_once("koneksi.php");` tepat setelah pemanggilan `fungsi.php` agar variabel `$koneksi` dapat digunakan pada halaman utama.
 ### E.3. Memeriksa Ketersediaan Koneksi pada Halaman Utama
 - Memastikan urutan pemanggilan `require_once("koneksi.php");` pada `index.php` berada sebelum proses pengelolaan data basis data.
-- Memastikan penanganan kegagalan koneksi tetap terpusat di dalam berkas `koneksi.php`.
+- Memastikan penanganan kegagalan koneksi tetap terpusat di dalam berkas `koneksi.php`. 
+### E.4. Menguji Integrasi PHP dengan MySQL
+- Mengakses halaman utama `http://localhost\pwd\2627o\ti1a\2611500012-PWD-TI1A-2627O\pertemuan-11` melalui peramban.
+- Halaman berhasil ditampilkan secara normal tanpa pesan kegagalan koneksi.
