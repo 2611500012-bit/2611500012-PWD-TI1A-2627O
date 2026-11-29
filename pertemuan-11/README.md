@@ -34,3 +34,6 @@
 ### E.1. Menyiapkan Pemuatan Berkas koneksi.php
 - Memastikan berkas `koneksi.php` telah tersedia pada direktori `pertemuan-11\` sejajar dengan `index.php`.
 - Menyiapkan penggunaan fungsi `require_once("koneksi.php");` untuk memuat berkas koneksi.
+### E.2. Mengintegrasikan Koneksi pada index.php
+- Menonaktifkan `session_start();` pada bagian awal `pertemuan-11\index.php`.
+- Menambahkan `require_once("koneksi.php");` tepat setelah pemanggilan `fungsi.php` agar variabel `$koneksi` dapat digunakan pada halaman utama.
