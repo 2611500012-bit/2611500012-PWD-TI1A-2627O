@@ -59,3 +59,7 @@
 - Menampilkan setiap atribut kontak menggunakan perulangan `foreach` serta menerapkan fungsi `bersihkan()` dan `nl2br()` untuk keamanan keluaran HTML.
 - Menambahkan percabangan `if (count($dataKontak) > 0)` untuk menangani kondisi ketika tabel belum memiliki data.
 - Pengujian melalui browser berhasil menampilkan seluruh data dari `tbl_kontak_2611500012`, serta berhasil menampilkan pesan `"Belum ada data kontak yang tersimpan."` saat data dikosongkan sementara di phpMyAdmin.
+
+### H.1 - H.2. Mengekspor Basis Data dan Tabel Praktikum
+- Mengekspor basis data `db_pwd_2611500012` melalui phpMyAdmin dengan metode *Quick* dan format *SQL*.
+- Menempatkan berkas hasil ekspor `db_pwd_2611500012.sql` ke dalam direktori `pertemuan-11\` dan memverifikasi struktur tabel `tbl_kontak_2611500012` beserta data kontak di dalamnya.
