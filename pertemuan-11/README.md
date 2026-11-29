@@ -9,3 +9,8 @@
 ### B.2. Persiapan Lingkungan Pengembangan
 - Layanan peladen web lokal (Apache) dan basis data (MySQL) dijalankan melalui Laragon dan berstatus aktif.
 - Direktori proyek `pertemuan-11\` berada pada direktori web lokal dan dapat diakses melalui browser.
+
+### B.3. Pemeriksaan Ketersediaan Basis Data dan Tabel
+- Basis data `db_pwd_nim` dan tabel `tbl_kontak_nim` terverifikasi tersedia di phpMyAdmin.
+- Pemeriksaan tab *Structure* memastikan terdapat 9 atribut: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
+- Pemeriksaan tab *Browse* memastikan data awal kontak tersimpan dan dapat ditampilkan.
