@@ -54,3 +54,8 @@
 - Mengembalikan nama tabel ke `tbl_kontak_2611500012` dan halaman kembali normal. 
 ### F.5. Mengambil Hasil Kueri Menggunakan mysqli_fetch_assoc()
 - Mengambil seluruh baris hasil kueri ke dalam larik asosiatif `$dataKontak` menggunakan perulangan `while` dan fungsi `mysqli_fetch_assoc($hasil)`.
+### G.1 - G.5. Menampilkan Data Basis Data pada Halaman Web
+- Menggantikan penyajian data berbasis `$_SESSION["form_data"]` pada `index.php` dengan data hasil kueri dari larik `$dataKontak`.
+- Menampilkan setiap atribut kontak menggunakan perulangan `foreach` serta menerapkan fungsi `bersihkan()` dan `nl2br()` untuk keamanan keluaran HTML.
+- Menambahkan percabangan `if (count($dataKontak) > 0)` untuk menangani kondisi ketika tabel belum memiliki data.
+- Pengujian melalui browser berhasil menampilkan seluruh data dari `tbl_kontak_2611500012`, serta berhasil menampilkan pesan `"Belum ada data kontak yang tersimpan."` saat data dikosongkan sementara di phpMyAdmin.
