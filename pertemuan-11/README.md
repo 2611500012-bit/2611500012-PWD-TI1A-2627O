@@ -20,3 +20,8 @@
 - Menentukan parameter koneksi lokal (`$host = "localhost"`, `$user = "root"`, `$password = ""`, `$database = "db_pwd_nim"`).
 - Mengatur pelaporan kesalahan menggunakan `mysqli_report(MYSQLI_REPORT_OFF);` dan membuat koneksi dengan `mysqli_connect()`.
 - Menambahkan validasi kegagalan koneksi menggunakan `if (!$koneksi)` dengan pesan `"Koneksi ke basis data gagal."`.
+
+### D.5. Pengujian Keberhasilan Koneksi
+- Membuat berkas sementara `uji_koneksi.php` untuk menguji koneksi ke basis data.
+- Pengujian melalui browser menampilkan pesan `Koneksi ke basis data berhasil.`.
+- Berkas sementara `uji_koneksi.php` telah dihapus kembali setelah pengujian selesai.
