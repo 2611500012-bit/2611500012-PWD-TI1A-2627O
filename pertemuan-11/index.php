@@ -2,16 +2,25 @@
 #dimatikan pada P11
 #session_start();
 
-require_once("fungsi.php");
+require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
+#P11
 require_once("koneksi.php");
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500012";
 $hasil = mysqli_query($koneksi, $sql);
+
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
     die("Kueri SELECT gagal dijalankan.");
 }
+
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    $dataKontak[] = $baris;
+}
+
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nama = trim((string) ($_POST["nama"] ?? ""));
@@ -57,7 +66,7 @@ $statusAktif = true;
 $catatanTambahan = null;
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "satpamal"; // Ganti dengan username GitHub kamu jika perlu
+const PROFIL_GITHUB = "satpamal";
 
 // Bagian 2: Operator
 $batasSemester = 8;
@@ -271,11 +280,6 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
             <?php if (isset($_SESSION["form_data"])): ?>
                 <?php
-                // Larik asosiatif untuk menghubungkan nama field dengan label.
-                /*
-                kunci larik tidak harus berupa angka. 
-                Kunci dapat berupa teks yang memiliki makna tertentu.
-                */
                 $labelMap = [
                     "nama"        => "Nama Lengkap",
                     "email"       => "Email",
@@ -291,14 +295,6 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <?php foreach ($labelMap as $key => $label): ?>
                         <p><strong><?= bersihkan($label); ?>:</strong> <?= bersihkan($_SESSION["form_data"][$key]); ?></p>
                     <?php endforeach; ?>
-
-                    <?php
-                    /*
-                        $key untuk mendapatkan kunci larik.
-                        $label untuk mendapatkan nilai larik.
-                        $key untuk mengakses data formulir pada $_SESSION["form_data"].
-                    */
-                    ?>
 
                     <p><strong>Topik yang Diminati:</strong></p>
                     <?php if (count($_SESSION["form_data"]["minat"]) > 0): ?>
