@@ -43,3 +43,6 @@
 ### E.4. Menguji Integrasi PHP dengan MySQL
 - Mengakses halaman utama `http://localhost\pwd\2627o\ti1a\2611500012-PWD-TI1A-2627O\pertemuan-11` melalui peramban.
 - Halaman berhasil ditampilkan secara normal tanpa pesan kegagalan koneksi.
+### E.5. Dokumentasi Tahap Integrasi Koneksi
+- Seluruh proses integrasi berkas `koneksi.php` ke dalam `index.php` telah selesai diuji dan tidak ditemukan galat.
+- Aplikasi siap dilanjutkan ke tahap pengambilan data basis data menggunakan kueri `SELECT`.
