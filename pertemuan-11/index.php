@@ -2,10 +2,16 @@
 #dimatikan pada P11
 #session_start();
 
-require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
-#P11
-$sql = "SELECT * FROM tbl_kontak_2611500012";
+require_once("fungsi.php");
 require_once("koneksi.php");
+
+// P11: Mengambil data kontak dari basis data menggunakan operasi READ.
+$sql = "SELECT * FROM tbl_kontak_2611500012";
+$hasil = mysqli_query($koneksi, $sql);
+// P11: Memeriksa keberhasilan kueri SELECT.
+if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan.");
+}
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nama = trim((string) ($_POST["nama"] ?? ""));

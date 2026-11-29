@@ -48,3 +48,7 @@
 - Aplikasi siap dilanjutkan ke tahap pengambilan data basis data menggunakan kueri `SELECT`.
 ### F.1 - F.2. Menentukan Kueri SELECT
 - Menentukan perintah SQL `SELECT * FROM tbl_kontak_2611500012` pada `index.php` untuk mengambil seluruh kolom data kontak.
+### F.4. Pemeriksaan dan Pengujian Keberhasilan Kueri SELECT
+- Menambahkan pemeriksaan `if (!$hasil)` untuk menghentikan proses dengan pesan `"Kueri SELECT gagal dijalankan."` apabila kueri gagal.
+- Melakukan pengujian gagal dengan mengubah nama tabel menjadi `tbl_tabel_tidak_tersedia`, dan pesan kegagalan berhasil ditampilkan.
+- Mengembalikan nama tabel ke `tbl_kontak_2611500012` dan halaman kembali normal. 
