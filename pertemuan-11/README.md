@@ -46,3 +46,5 @@
 ### E.5. Dokumentasi Tahap Integrasi Koneksi
 - Seluruh proses integrasi berkas `koneksi.php` ke dalam `index.php` telah selesai diuji dan tidak ditemukan galat.
 - Aplikasi siap dilanjutkan ke tahap pengambilan data basis data menggunakan kueri `SELECT`.
+### F.1 - F.2. Menentukan Kueri SELECT
+- Menentukan perintah SQL `SELECT * FROM tbl_kontak_2611500012` pada `index.php` untuk mengambil seluruh kolom data kontak.

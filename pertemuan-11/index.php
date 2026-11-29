@@ -4,6 +4,7 @@
 
 require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
 #P11
+$sql = "SELECT * FROM tbl_kontak_2611500012";
 require_once("koneksi.php");
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
