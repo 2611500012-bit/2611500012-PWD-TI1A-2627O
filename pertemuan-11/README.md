@@ -30,3 +30,7 @@
 - Mengubah sementara parameter `$database` menjadi `"db_tidak_tersedia"` dan mengakses `koneksi.php` melalui browser.
 - Pengujian berhasil menampilkan pesan kegagalan `Koneksi ke basis data gagal.`.
 - Mengembalikan nilai `$database` ke `"db_pwd_nim"` dan memastikan pesan kegagalan tidak lagi muncul saat `koneksi.php` diakses.
+
+### E.1. Menyiapkan Pemuatan Berkas koneksi.php
+- Memastikan berkas `koneksi.php` telah tersedia pada direktori `pertemuan-11\` sejajar dengan `index.php`.
+- Menyiapkan penggunaan fungsi `require_once("koneksi.php");` untuk memuat berkas koneksi.
