@@ -37,3 +37,6 @@
 ### E.2. Mengintegrasikan Koneksi pada index.php
 - Menonaktifkan `session_start();` pada bagian awal `pertemuan-11\index.php`.
 - Menambahkan `require_once("koneksi.php");` tepat setelah pemanggilan `fungsi.php` agar variabel `$koneksi` dapat digunakan pada halaman utama.
+### E.3. Memeriksa Ketersediaan Koneksi pada Halaman Utama
+- Memastikan urutan pemanggilan `require_once("koneksi.php");` pada `index.php` berada sebelum proses pengelolaan data basis data.
+- Memastikan penanganan kegagalan koneksi tetap terpusat di dalam berkas `koneksi.php`.
