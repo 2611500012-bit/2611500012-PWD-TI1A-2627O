@@ -14,3 +14,9 @@
 - Basis data `db_pwd_nim` dan tabel `tbl_kontak_nim` terverifikasi tersedia di phpMyAdmin.
 - Pemeriksaan tab *Structure* memastikan terdapat 9 atribut: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
 - Pemeriksaan tab *Browse* memastikan data awal kontak tersimpan dan dapat ditampilkan.
+
+### D.1 - D.4. Pembuatan Berkas koneksi.php
+- Membuat berkas `koneksi.php` di dalam direktori `pertemuan-11\` sejajar dengan `index.php`.
+- Menentukan parameter koneksi lokal (`$host = "localhost"`, `$user = "root"`, `$password = ""`, `$database = "db_pwd_nim"`).
+- Mengatur pelaporan kesalahan menggunakan `mysqli_report(MYSQLI_REPORT_OFF);` dan membuat koneksi dengan `mysqli_connect()`.
+- Menambahkan validasi kegagalan koneksi menggunakan `if (!$koneksi)` dengan pesan `"Koneksi ke basis data gagal."`.
