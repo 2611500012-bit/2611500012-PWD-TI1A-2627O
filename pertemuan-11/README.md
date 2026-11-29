@@ -25,3 +25,8 @@
 - Membuat berkas sementara `uji_koneksi.php` untuk menguji koneksi ke basis data.
 - Pengujian melalui browser menampilkan pesan `Koneksi ke basis data berhasil.`.
 - Berkas sementara `uji_koneksi.php` telah dihapus kembali setelah pengujian selesai.
+
+### D.6 - D.7. Pengujian Penanganan Kegagalan Koneksi
+- Mengubah sementara parameter `$database` menjadi `"db_tidak_tersedia"` dan mengakses `koneksi.php` melalui browser.
+- Pengujian berhasil menampilkan pesan kegagalan `Koneksi ke basis data gagal.`.
+- Mengembalikan nilai `$database` ke `"db_pwd_nim"` dan memastikan pesan kegagalan tidak lagi muncul saat `koneksi.php` diakses.
