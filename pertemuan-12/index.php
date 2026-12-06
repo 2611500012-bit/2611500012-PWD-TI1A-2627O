@@ -129,10 +129,48 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Menggabungkan pilihan minat menjadi satu teks.
         $minat = implode(", ", $minatValid);
 
-        // TAHAP 1: Uji validasi lolos sebelum implementasi INSERT pada Tahap 2.
-        $_SESSION["status_validasi"] = "Validasi sisi peladen berhasil! (Siap lanjut ke Tahap 2: INSERT Database).";
-        unset($_SESSION["form_errors"]);
-        unset($_SESSION["old_input"]);
+        // Menyiapkan kueri INSERT.
+        $sqlInsert = "INSERT INTO tbl_kontak_2611500012
+            (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+        if ($stmt) {
+            // Mengikat nilai ke parameter kueri.
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssisssss",
+                $nama,
+                $email,
+                $semesterValid,
+                $tanggal,
+                $jenisPesan,
+                $minat,
+                $prodi,
+                $pesan
+            );
+
+            // Menjalankan kueri INSERT.
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+                unset($_SESSION["form_errors"]);
+                unset($_SESSION["old_input"]);
+            } else {
+                $_SESSION["form_errors"] = [
+                    "Data gagal disimpan ke database."
+                ];
+                $_SESSION["old_input"] = $oldInput;
+                unset($_SESSION["status_validasi"]);
+            }
+
+            mysqli_stmt_close($stmt);
+        } else {
+            $_SESSION["form_errors"] = [
+                "Kueri penyimpanan data gagal disiapkan."
+            ];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        }
     }
 
     // Mengarahkan kembali browser ke halaman GET.
