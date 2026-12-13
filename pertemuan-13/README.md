@@ -88,3 +88,9 @@
 **Catatan hasil pengujian:** Parameter `id` yang valid (angka bulat positif >= 1) lolos validasi tanpa pesan error. Sedangkan saat URL diganti ke `id=abc` atau `id=0`, halaman langsung menampilkan pesan `ID data tidak valid.`.
 **Status pengujian:** Berhasil
 **Catatan kendala:** Tidak ada.
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
+### 1. Kueri SELECT
+```sql
+SELECT * FROM tbl_kontak_2611500012 WHERE id = ?

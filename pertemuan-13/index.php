@@ -17,7 +17,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
 
-// P13 (Bagian E): Menerima dan memvalidasi ID record melalui GET.
+// P13 (Bagian E & F): Menerima, memvalidasi ID, dan mengambil satu record via Prepared Statement.
 $pesanEdit = "";
 $dataEdit = null;
 
@@ -35,7 +35,37 @@ if (isset($_GET["id"])) {
     if ($idValid === false) {
         $pesanEdit = "ID data tidak valid.";
     } else {
-        // Proses pengambilan satu record berdasarkan ID (akan diisi pada Tahap 2 / Bagian F).
+        // P13 (Bagian F): Mengambil satu record berdasarkan ID.
+        $sqlEdit = "SELECT * FROM tbl_kontak_2611500012 WHERE id = ?";
+        $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+        if (!$stmtEdit) {
+            $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+        } else {
+            mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+            if (!mysqli_stmt_execute($stmtEdit)) {
+                $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+            } else {
+                $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+                if ($hasilEdit === false) {
+                    $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+                } else {
+                    $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+                    if ($dataEdit === null) {
+                        $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                    } else {
+                        $pesanEdit = "Data berhasil ditemukan.";
+                    }
+
+                    mysqli_free_result($hasilEdit);
+                }
+            }
+
+            mysqli_stmt_close($stmtEdit);
+        }
     }
 }
 
@@ -416,7 +446,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 <button type="reset">Batal</button>
             </form>
 
-            <!-- P13 (Bagian E.3): Pesan hasil validasi parameter ID -->
+            <!-- P13 (Bagian E.3 & F.7): Pesan hasil validasi & pengambilan satu record -->
             <?php if (isset($_GET["id"])): ?>
                 <p><?= bersihkan($pesanEdit); ?></p>
             <?php endif; ?>
