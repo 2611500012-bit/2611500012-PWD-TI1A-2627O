@@ -244,7 +244,6 @@ section {
   transition: transform 0.2s ease-out;
 }
 
-/* Cincin orbit berputar mengelilingi foto */
 .avatar-showcase::before {
   content: "";
   position: absolute;
@@ -260,7 +259,6 @@ section {
   z-index: 1;
 }
 
-/* Lencana tulisan ATMA LUHUR di bawah avatar */
 .avatar-badge {
   position: absolute;
   bottom: -14px;
@@ -373,6 +371,25 @@ section {
   border-radius: 12px;
   padding: 22px;
   margin-top: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Penanda visual khusus saat masuk Mode Edit P13 */
+#contactForm.form-edit {
+  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.12);
+}
+
+#contactForm.form-edit>p:last-child {
+  margin: 14px 0 0 0;
+  padding: 12px 16px;
+  background-color: #e0f2fe;
+  color: #003366;
+  border-left: 4px solid #0284c7;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .form-group {
@@ -441,7 +458,7 @@ section {
   resize: vertical;
 }
 
-/* Tombol */
+/* Tombol Form */
 #contact button {
   position: relative;
   overflow: hidden;
@@ -501,6 +518,19 @@ section {
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
 }
 
+/* Pesan status P13 di bawah formulir */
+#contact>p:has(+ #hasilKontak):not(:empty) {
+  padding: 12px 16px;
+  margin: 16px 0 0 0;
+  background-color: #f0f9ff;
+  color: #003366;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
 /* Hasil Data Kontak dari Basis Data */
 .submission-result {
   margin-top: 28px;
@@ -516,11 +546,12 @@ section {
 }
 
 .submission-result section {
+  position: relative;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   border-left: 4px solid #0284c7;
-  border-radius: 10px;
-  padding: 16px 20px;
+  border-radius: 12px;
+  padding: 18px 20px;
   margin-bottom: 14px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   transition: transform 0.25s ease,
@@ -533,7 +564,7 @@ section {
   transform: translateX(5px);
   background-color: #ffffff;
   border-left-color: #38bdf8;
-  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.1);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.12);
 }
 
 .submission-result section p {
@@ -546,6 +577,45 @@ section {
   color: #0f172a;
   display: inline-block;
   min-width: 155px;
+}
+
+/* Tombol Edit Modern pada Kartu Data Kontak */
+.submission-result section a[href*="?id="] {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #003366 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.26);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.submission-result section a[href*="?id="]::before {
+  content: "✎";
+  font-size: 14px;
+  line-height: 1;
+}
+
+.submission-result section a[href*="?id="]:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 7px 18px rgba(2, 132, 199, 0.4);
+  filter: brightness(1.08);
+}
+
+.submission-result section a[href*="?id="]:active {
+  transform: translateY(0) scale(0.97);
 }
 
 /* Footer */
