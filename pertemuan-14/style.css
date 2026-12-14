@@ -1,0 +1,700 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animasi keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 14px rgba(0, 38, 77, 0.16);
+  }
+
+  50% {
+    box-shadow: 0 6px 22px rgba(2, 132, 199, 0.28);
+  }
+}
+
+@keyframes spinOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes avatarAura {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px #e0f2fe,
+      0 10px 24px rgba(2, 132, 199, 0.28);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 6px #bae6fd,
+      0 14px 30px rgba(56, 189, 248, 0.42);
+  }
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: linear-gradient(180deg, #eef2f7 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  max-width: 1100px;
+  margin: 0 auto 24px auto;
+  background: linear-gradient(135deg, #00264d 0%, #004080 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 14px;
+  animation: fadeSlideUp 0.5s ease-out both, pulseGlow 4s ease-in-out infinite;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#navMenu {
+  display: none;
+}
+
+#navMenu.nav-open {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  animation: fadeSlideUp 0.25s ease-out;
+}
+
+.nav-toggle {
+  display: block;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1.5rem;
+  padding: 6px 11px;
+  border-radius: 8px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+/* Navigasi */
+nav ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  position: relative;
+  display: inline-block;
+  color: #e2e8f0;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #7dd3fc;
+  border-radius: 2px;
+  transition: width 0.25s ease, left 0.25s ease;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+nav a:hover::after {
+  width: 70%;
+  left: 15%;
+}
+
+/* Layout utama */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+section {
+  width: 100%;
+}
+
+/* Efek kartu melayang */
+#home,
+#about,
+#contact {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+#home {
+  animation: fadeSlideUp 0.55s ease-out 0.08s both;
+  overflow: visible;
+}
+
+#about {
+  animation: fadeSlideUp 0.55s ease-out 0.16s both;
+}
+
+#contact {
+  animation: fadeSlideUp 0.55s ease-out 0.24s both;
+}
+
+#home:hover,
+#about:hover,
+#contact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.1);
+  border-color: #bae6fd;
+}
+
+#home h2,
+#about h2,
+#contact h2 {
+  color: #003366;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+/* Bagian Home & Avatar Orbit + Badge ATMA LUHUR */
+#home p {
+  line-height: 1.7;
+  margin: 0 0 24px;
+  color: #334155;
+}
+
+.avatar-showcase {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 16px auto 34px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease-out;
+}
+
+.avatar-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+      #38bdf8,
+      #0284c7,
+      #e0f2fe,
+      #003366,
+      #38bdf8);
+  animation: spinOrbit 6s linear infinite;
+  z-index: 1;
+}
+
+.avatar-badge {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #00264d 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 4px 12px rgba(0, 38, 77, 0.32);
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avatar-showcase:hover .avatar-badge {
+  transform: translateX(-50%) scale(1.08);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+}
+
+#home img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 214px;
+  height: 214px;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  animation: avatarAura 3.5s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+}
+
+.avatar-showcase:hover img,
+#home img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.04) contrast(1.03);
+}
+
+/* Bagian Tentang */
+#about h3 {
+  color: #0f4c81;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+#about p {
+  margin: 4px 0;
+  padding: 8px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+#about p:hover {
+  background-color: #f0f9ff;
+  padding-left: 12px;
+}
+
+#about ol,
+#about ul {
+  color: #334155;
+  margin: 8px 0;
+  padding: 12px 24px 12px 32px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+#about li {
+  margin: 5px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#about li:hover {
+  color: #0284c7;
+  transform: translateX(3px);
+}
+
+/* Bagian Kontak */
+#contact>p a {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed #0284c7;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#contact>p a:hover {
+  color: #004080;
+  border-bottom-style: solid;
+}
+
+/* Formulir Kontak */
+#contactForm {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Penanda visual khusus saat masuk Mode Edit P13 */
+#contactForm.form-edit {
+  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.12);
+}
+
+#contactForm.form-edit>p:last-child {
+  margin: 14px 0 0 0;
+  padding: 12px 16px;
+  background-color: #e0f2fe;
+  color: #003366;
+  border-left: 4px solid #0284c7;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group {
+  margin: 14px 0;
+}
+
+.form-group p {
+  margin: 0 0 8px 0;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+#contact label {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#contact input[type="radio"],
+#contact input[type="checkbox"] {
+  accent-color: #0284c7;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+#contact input[type="radio"]+label,
+#contact input[type="checkbox"]+label {
+  font-weight: 500;
+  margin-right: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+#contact input[type="radio"]+label:hover,
+#contact input[type="checkbox"]+label:hover {
+  color: #0284c7;
+}
+
+.input-form {
+  width: 100%;
+  max-width: 100%;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 14px;
+  margin: 6px 0 0 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.input-form:hover {
+  border-color: #7dd3fc;
+}
+
+.input-form:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+  transform: translateY(-1px);
+}
+
+#contact textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Tombol Form */
+#contact button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #003366 0%, #0284c7 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 11px 22px;
+  margin: 12px 8px 0 0;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#contact button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent);
+  transition: left 0.55s ease;
+}
+
+#contact button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(2, 132, 199, 0.35);
+  filter: brightness(1.06);
+}
+
+#contact button:hover::before {
+  left: 130%;
+}
+
+#contact button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+#contact button[type="reset"] {
+  background: #e2e8f0;
+  color: #334155;
+  box-shadow: none;
+}
+
+#contact button[type="reset"]::before {
+  display: none;
+}
+
+#contact button[type="reset"]:hover {
+  background: #cbd5e1;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+}
+
+/* Pesan status P13 di bawah formulir */
+#contact>p:has(+ #hasilKontak):not(:empty) {
+  padding: 12px 16px;
+  margin: 16px 0 0 0;
+  background-color: #f0f9ff;
+  color: #003366;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+/* Hasil Data Kontak dari Basis Data */
+.submission-result {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.submission-result h3 {
+  color: #003366;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 19px;
+}
+
+.submission-result section {
+  position: relative;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0284c7;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-left-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.submission-result section:hover {
+  transform: translateX(5px);
+  background-color: #ffffff;
+  border-left-color: #38bdf8;
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.12);
+}
+
+.submission-result section p {
+  margin: 6px 0;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.submission-result section p strong {
+  color: #0f172a;
+  display: inline-block;
+  min-width: 155px;
+}
+
+/* Tombol Edit Modern pada Kartu Data Kontak */
+.submission-result section a[href*="?id="] {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #003366 0%, #0284c7 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.26);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.submission-result section a[href*="?id="]::before {
+  content: "✎";
+  font-size: 14px;
+  line-height: 1;
+}
+
+.submission-result section a[href*="?id="]:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 7px 18px rgba(2, 132, 199, 0.4);
+  filter: brightness(1.08);
+}
+
+.submission-result section a[href*="?id="]:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Footer */
+footer {
+  max-width: 1100px;
+  margin: 24px auto 0 auto;
+  background: linear-gradient(135deg, #00264d 0%, #004080 100%);
+  color: #e2e8f0;
+  text-align: center;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 38, 77, 0.12);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* P12: Pesan hasil validasi formulir */
+.form-feedback-success {
+  padding: 14px 18px;
+  margin: 16px 0;
+  color: #166534;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  border-left: 4px solid #16a34a;
+  border-radius: 9px;
+  font-weight: 500;
+  animation: fadeSlideUp 0.35s ease-out;
+}
+
+.form-feedback-error {
+  padding: 14px 18px;
+  margin: 16px 0;
+  color: #991b1b;
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #dc2626;
+  border-radius: 9px;
+  animation: fadeSlideUp 0.35s ease-out;
+}
+
+.form-feedback-error li {
+  margin-left: 20px;
+  margin-bottom: 4px;
+}
+
+/* Layout untuk viewport yang lebih lebar */
+@media (min-width: 768px) {
+  body {
+    padding: 24px;
+  }
+
+  nav {
+    margin-top: 14px;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+  }
+
+  main {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  #contact {
+    grid-column: 1 / -1;
+  }
+
+  #navMenu {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+}
