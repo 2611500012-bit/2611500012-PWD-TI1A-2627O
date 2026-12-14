@@ -354,3 +354,70 @@ Seluruh kondisi berhasil maupun gagal pada pemeriksaan record, `mysqli_prepare()
 
 **Catatan kendala:**
 Tidak ada.
+## H.1 Memahami Pola PRG
+- Metode pengiriman formulir: `POST`
+- Metode setelah redirect: `GET`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+Pemrosesan POST berjalan di awal `index.php` sebelum output HTML, lalu mengarahkan browser ke `GET` memakai `header("Location: ...")` diikuti `exit` agar refresh halaman tidak mengirim ulang data POST[cite: 35].
+
+**Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+
+**Hasil pemeriksaan aktual:**
+Tujuan redirect diatur dinamis menggunakan `$updateGagal` sehingga kegagalan UPDATE kembali ke `index.php?id={id}#contact` dan keberhasilan atau CREATE mengarah ke `index.php#contact`[cite: 36].
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## H.3 Pemertahanan Konteks Edit
+**Hasil pemeriksaan kode:**
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+
+**Catatan hasil pemeriksaan:**
+Saat UPDATE gagal dan `$idUpdateValid` bernilai `true`, parameter `id` tetap disertakan pada URL redirect agar konteks edit record tersebut tidak hilang[cite: 37].
+
+**Status:** Selesai
+
+## H.4 Penampilan Flash Message
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form-feedback-error`
+- Tampilan pesan keberhasilan: `form-feedback-success`
+- Fungsi penanganan keluaran: `bersihkan()`
+
+**Hasil pemeriksaan aktual:**
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+
+**Status:** Selesai
+
+## H.5 Pengelolaan Flash Message dan Session
+**Hasil pemeriksaan aktual:**
+- Pengambilan `form_errors`: Sesuai
+- Pengambilan `status_validasi`: Sesuai
+- Pengambilan `old_input`: Sesuai
+- Pemeriksaan `hasOldInput`: Akan dilengkapi pada Bagian I
+- Pengambilan `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.

@@ -69,7 +69,7 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P14 (Bagian E, F, & G): Memproses permintaan POST, validasi, dan penyimpanan UPDATE.
+// P14 (Bagian E, F, G, & H): Memproses permintaan POST, validasi, UPDATE, dan PRG.
 $errors = [];
 $aksi = "";
 $idUpdateValid = false;
@@ -291,21 +291,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    $redirectUrl = ($aksi === "update" && $idUpdateValid)
+    // H.2 & H.3: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+    $updateGagal = ($aksi === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+    $tujuan = ($updateGagal && $idUpdateValid)
         ? "index.php?id=" . $idUpdate . "#contact"
         : "index.php#contact";
-    header("Location: " . $redirectUrl);
+    header("Location: " . $tujuan);
     exit;
 }
 
-// P12: Mengambil pesan sementara dari session setelah redirect.
+// H.5: Mengambil pesan sementara dan status blokir dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
+// Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+unset($_SESSION["blokir_form"]);
 
 // P13 (Bagian G.1 & G.2): Menentukan mode formulir, status record, dan sumber nilai awal.
 $modeEdit = isset($_GET["id"]);
@@ -480,6 +485,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
             </p>
 
+            <!-- H.4: Menampilkan flash message berdasarkan hasil pemrosesan -->
             <?php if (count($errors) > 0): ?>
                 <ul class="form-feedback-error">
                     <?php foreach ($errors as $error): ?>
