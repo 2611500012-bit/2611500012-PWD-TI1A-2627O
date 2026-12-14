@@ -63,3 +63,21 @@ Basis data `db_pwd_2611500012` dan tabel `tbl_kontak_2611500012` tersedia di php
 
 **Catatan kendala:**
 Tidak ada.
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post-Redirect-Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+**Hasil pemahaman:**
+Proses UPDATE pada P14 melanjutkan formulir edit dari P13 agar dapat dikirim melalui metode POST. Peladen memeriksa metode permintaan, memvalidasi nilai `aksi` (`tambah` atau `update`) dan primary key `id`, melakukan normalisasi serta validasi seluruh input, memeriksa keberadaan record di tabel `tbl_kontak_2611500012`, lalu memperbarui data menggunakan MySQLi Prepared Statement. Setelah itu, aplikasi menerapkan pola PRG dan flash message session (serta mempertahankan `old_input` jika validasi atau UPDATE gagal) sebelum hasil perubahan diverifikasi lewat operasi READ[cite: 33, 34, 35, 36, 37].
+
+**Status pembelajaran:** Selesai
+
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
