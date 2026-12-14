@@ -25,3 +25,18 @@ Operasi CREATE dan READ dari P13 tetap dipertahankan. Operasi DELETE tidak terma
 - Fokus pengembangan: Validasi dan penyimpanan perubahan data.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+## B.1 Pemeriksaan Artefak P13
+- Direktori sumber: `pertemuan-13/`
+- Status aplikasi: Dapat dijalankan
+- Tampilan profil dan navigasi: Berfungsi
+- Fitur READ: Data berhasil ditampilkan
+- Formulir edit: Data record berhasil ditampilkan
+- Fitur CREATE: Berhasil
+
+**Catatan hasil pemeriksaan:**
+Aplikasi pada direktori `pertemuan-13/` berhasil dijalankan melalui Laragon. Tampilan profil dan navigasi berfungsi baik, daftar data kontak tampil melalui READ, klik tombol Edit menampilkan data record lama ke dalam formulir edit, dan fitur tambah data baru (CREATE) tetap berjalan normal.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:**
+Tidak ada.
