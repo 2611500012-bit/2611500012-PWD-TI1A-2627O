@@ -146,3 +146,52 @@ Pada mode tambah tampil tombol Kirim dan Batal. Saat klik Edit pada ID yang ada,
 
 **Catatan kendala:**
 Tidak ada.
+## E.1 Pemeriksaan Metode Permintaan
+- Berkas yang diperiksa: `index.php`
+- Pemeriksaan metode POST: Tersedia (`$_SERVER["REQUEST_METHOD"] === "POST"`)
+- Penanganan request selain POST: Aman (tidak diproses sebagai pengiriman formulir)
+
+**Hasil pemeriksaan aktual:**
+Pemeriksaan `$_SERVER["REQUEST_METHOD"] === "POST"` sudah tersedia sehingga data hanya diproses saat permintaan dikirim lewat POST.
+
+**Status pemeriksaan:** Selesai
+
+## E.2 Pembacaan dan Validasi Aksi Formulir
+- Input tersembunyi `aksi`: Diperiksa
+- Nilai aksi yang didukung: `tambah`, `update`
+- Penanganan aksi tidak valid: Ditolak dengan pesan error pada `$errors`
+
+**Hasil pemeriksaan aktual:**
+Nilai `$_POST["aksi"]` dibaca dan divalidasi dengan `in_array($aksi, ["tambah", "update"], true)`. Jika kosong atau tidak dikenal, muncul pesan kesalahan validasi.
+
+**Status:** Selesai
+
+## E.3 Pembacaan dan Validasi Primary Key pada Aksi Update
+- Nama input primary key: `id`
+- Tipe validasi: Bilangan bulat positif (`FILTER_VALIDATE_INT`, `min_range => 1`)
+- Penanganan ID tidak valid: Ditolak dengan pesan error
+
+**Hasil pemeriksaan aktual:**
+Saat `aksi === "update"`, nilai `$_POST["id"]` diambil dan divalidasi sebagai bilangan bulat positif. Jika tidak valid, status validasi ID bernilai `false` dan error dicatat.
+
+**Status:** Selesai
+
+## E.4 Pengujian Pemeriksaan Metode, Aksi, dan Primary Key
+**Hasil pengujian:**
+- Pengiriman mode edit dengan ID valid: Diterima dan status ID valid `true`
+- Pengiriman mode edit dengan ID tidak valid / kosong: Ditolak dengan pesan ID tidak valid
+- Pengiriman aksi tidak valid: Ditolak dengan pesan aksi tidak dikenali
+- Akses langsung `index.php` (GET): Aman, tidak memicu blok proses POST
+
+**Catatan hasil pengujian:**
+Pengujian dilakukan langsung lewat peramban pada formulir edit dan percobaan parameter yang tidak valid.
+
+**Status:** Selesai
+
+## E.5 Ringkasan Bagian E
+- Pemeriksaan metode permintaan: Selesai
+- Validasi aksi formulir (`tambah` / `update`): Selesai
+- Validasi primary key `id`: Selesai
+- Penyimpanan perubahan ke basis data: Belum dilakukan (dilanjutkan pada tahap berikutnya)
+
+**Catatan:** Seluruh pemeriksaan awal pada Bagian E berfungsi sesuai alur sebelum masuk ke penyimpanan UPDATE.
