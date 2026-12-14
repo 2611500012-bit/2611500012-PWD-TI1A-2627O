@@ -143,7 +143,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Program studi tidak valid.";
     }
 
-    if ($pesan === "" || strlen($pesan) > 300) {$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+    if ($pesan === "" || strlen($pesan) > 300) {
+        $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
     $oldInput = [
@@ -168,22 +169,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-        $stmt = mysqli_prepare($koneksi,$sqlInsert);
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-        if (!$stmt) {$_SESSION["form_errors"] = ["Gagal menyiapkan perintah penyimpanan data."];
+        if (!$stmt) {
+            $_SESSION["form_errors"] = ["Gagal menyiapkan perintah penyimpanan data."];
             $_SESSION["old_input"] = $oldInput;
             unset($_SESSION["status_validasi"]);
         } else {
             mysqli_stmt_bind_param(
                 $stmt,
                 "ssisssss",
-                $nama,$email,
-                $semesterValid,$tanggal,
-                $jenisPesan,$minat,
-                $prodi,$pesan
+                $nama,
+                $email,
+                $semesterValid,
+                $tanggal,
+                $jenisPesan,
+                $minat,
+                $prodi,
+                $pesan
             );
 
-            if (mysqli_stmt_execute($stmt)) {$_SESSION["status_validasi"] = "Data kontak berhasil disimpan ke basis data.";
+            if (mysqli_stmt_execute($stmt)) {
+                $_SESSION["status_validasi"] = "Data kontak berhasil disimpan ke basis data.";
                 unset($_SESSION["form_errors"]);
                 unset($_SESSION["old_input"]);
             } else {
@@ -201,9 +208,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
-$errors =$_SESSION["form_errors"] ?? [];
-$statusValidasi =$_SESSION["status_validasi"] ?? "";
-$oldInput =$_SESSION["old_input"] ?? [];
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
 
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
@@ -214,10 +221,10 @@ $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
 // Menentukan sumber nilai awal formulir.
-$nilaiForm =$recordDitemukan ? $dataEdit :$oldInput;
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // Mengubah data minat dari database menjadi larik.
-$minatForm =$recordDitemukan
+$minatForm = $recordDitemukan
     ? array_map("trim", explode(",", $dataEdit["minat"]))
     : ($oldInput["minat"] ?? []);
 
@@ -235,12 +242,14 @@ const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "indraheriansyah";
 
 $batasSemester = 8;
-$sisaSemester = $batasSemester -$semester;
-$semesterValid =$semester >= 1 && $semester <=$batasSemester;
-$statusSemester = ($semesterValid &&$statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
+$sisaSemester = $batasSemester - $semester;
+$semesterValid = $semester >= 1 && $semester <= $batasSemester;
+$statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
-if ($semester < 3) {$keteranganSemester = "Semester awal";
-} elseif ($semester <= 6) {$keteranganSemester = "Semester menengah";
+if ($semester < 3) {
+    $keteranganSemester = "Semester awal";
+} elseif ($semester <= 6) {
+    $keteranganSemester = "Semester menengah";
 } else {
     $keteranganSemester = "Semester akhir";
 }
@@ -354,7 +363,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 <p>Daftar teknologi yang dipelajari:</p>
 
                 <ul>
-                    <?php foreach ($teknologiWeb as$teknologi): ?>
+                    <?php foreach ($teknologiWeb as $teknologi): ?>
                         <li><?= bersihkan($teknologi); ?></li>
                     <?php endforeach; ?>
                 </ul>
@@ -382,7 +391,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
             <?php if (count($errors) > 0): ?>
                 <ul class="form-feedback-error">
-                    <?php foreach ($errors as$error): ?>
+                    <?php foreach ($errors as $error): ?>
                         <li><?= bersihkan($error); ?></li>
                     <?php endforeach; ?>
                 </ul>
@@ -392,14 +401,21 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 </p>
             <?php endif; ?>
 
+            <!-- P14 (Bagian D): Formulir edit & tambah siap kirim via POST -->
             <form
                 id="contactForm"
                 class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
                 action="index.php"
                 method="post"
-                novalidate
-                <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+                novalidate>
+                <?php if ($modeEdit && $recordDitemukan): ?>
+                    <input type="hidden" name="aksi" value="update" />
+                    <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+                <?php elseif (!$modeEdit): ?>
+                    <input type="hidden" name="aksi" value="tambah" />
+                <?php endif; ?>
+
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
                 <div class="form-group">
@@ -452,12 +468,10 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
                 </div>
 
-                <?php if ($modeEdit): ?>
-                    <p>
-                        Formulir edit sedang dalam tahap penyajian data.
-                        Penyimpanan perubahan akan diterapkan pada P14.
-                    </p>
-                <?php else: ?>
+                <?php if ($modeEdit && $recordDitemukan): ?>
+                    <button type="submit">Simpan Perubahan</button>
+                    <a class="btn-batal" href="index.php#contact">Batal</a>
+                <?php elseif (!$modeEdit): ?>
                     <button type="submit">Kirim</button>
                     <button type="reset">Batal</button>
                 <?php endif; ?>
@@ -471,7 +485,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             <article id="hasilKontak" class="submission-result" aria-live="polite">
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (count($dataKontak) > 0): ?>
-                    <?php foreach ($dataKontak as$data): ?>
+                    <?php foreach ($dataKontak as $data): ?>
                         <section>
                             <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
                             <!-- P13 (Bagian D.2): Tautan Edit berdasarkan Primary Key -->

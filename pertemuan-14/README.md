@@ -81,3 +81,68 @@ Proses UPDATE pada P14 melanjutkan formulir edit dari P13 agar dapat dikirim mel
 **Status pembelajaran:** Selesai
 
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+
+**Hasil pemeriksaan aktual:**
+Struktur awal `#contactForm` dari P13 sudah memakai `method="post"` dan menampilkan data lama, namun masih memakai `onsubmit="return false;"` pada mode edit.
+
+**Status pemeriksaan:** Selesai
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+
+**Hasil pemeriksaan aktual:**
+Atribut `onsubmit="return false;"` pada pembuka `#contactForm` sudah dihapus sehingga formulir edit siap mengirimkan data lewat metode POST.
+
+**Status:** Selesai
+
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key ditambahkan pada tahap berikutnya.
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+- Berkas: `index.php`
+- Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form-feedback`.
+- Input tersembunyi `aksi`: Sudah ditambahkan
+- Input tersembunyi `id` pada mode edit: Sudah ditambahkan
+
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: `update`
+- Nilai `id`: `1`
+
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: `tambah`
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+Pada mode tambah tampil tombol Kirim dan Batal. Saat klik Edit pada ID yang ada, muncul tombol Simpan Perubahan dan tautan Batal menuju `index.php#contact`. Saat dicoba URL `index.php?id=0#contact`, tombol pengiriman tidak ditampilkan.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
