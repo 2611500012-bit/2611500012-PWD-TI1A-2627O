@@ -507,3 +507,76 @@ Primary key tidak valid memunculkan pesan error dan memblokir formulir, sedangka
 
 **Catatan kendala:**
 Tidak ada.
+## J.1 Memastikan Pemisahan Aksi Formulir
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: `tambah`
+- Primary key: Tidak dikirimkan
+
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: `update`
+- Primary key: ID record yang dipilih
+
+**Hasil pemeriksaan record tidak ditemukan:**
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+
+**Catatan hasil pemeriksaan:**
+Mode tambah mengirimkan `aksi=tambah` tanpa `id`, mode edit dengan record ditemukan mengirimkan `aksi=update` dan `id`, sedangkan mode edit tanpa record tidak mengirim input hidden `update`[cite: 45, 47].
+
+**Status:** Selesai
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+**Hasil pemeriksaan record ditemukan:**
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+
+**Hasil pemeriksaan record tidak ditemukan:**
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Hasil pemeriksaan mode tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Catatan hasil pengujian:**
+Perilaku tombol dan tautan Batal (`index.php#contact`) pada mode tambah, mode edit ditemukan, dan mode edit tidak ditemukan sudah sesuai[cite: 48].
+
+**Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian kondisi blokir aktif (`$blokirForm = true`): Formulir disembunyikan
+- Perintah pengujian sementara: Tidak ditinggalkan di kode akhir
+
+**Catatan hasil pengujian:**
+Formulir tampil normal saat `$blokirForm` bernilai `false` dan disembunyikan ketika `$blokirForm` aktif, tanpa menyisakan baris uji sementara pada kode final[cite: 48, 49].
+
+**Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+**Data record yang diuji:**
+- ID record: 1
+- Nama sebelum UPDATE: Data Awal
+- Nama setelah UPDATE: Data Terbarui
+
+**Hasil pengujian:**
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+
+**Catatan hasil pengujian:**
+Perubahan pada record tersimpan ke `tbl_kontak_2611500012` melalui MySQLi Prepared Statement, memunculkan flash message keberhasilan lewat PRG, dan tampil sesuai pada daftar READ saat halaman dimuat ulang[cite: 15, 50].
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada.
+
+## K. Penugasan Pertemuan 14
+- Direktori proyek: `pertemuan-14/` (baseline `pertemuan-13/` tetap utuh)[cite: 51]
+- Ekspor basis data: `pertemuan-14/db_pwd_2611500012.sql`[cite: 51]
+- Dokumentasi: `pertemuan-14/README.md` lengkap dari Bagian A sampai K[cite: 51]
+- Status akhir: Selesai dan siap di-push ke GitHub serta dikumpulkan di LMS Atma Luhur[cite: 51].
