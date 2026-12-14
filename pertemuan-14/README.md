@@ -40,3 +40,26 @@ Aplikasi pada direktori `pertemuan-13/` berhasil dijalankan melalui Laragon. Tam
 
 **Catatan kendala:**
 Tidak ada.
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500012`
+- Nama tabel: `tbl_kontak_2611500012`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 2
+- Record yang tersedia untuk pengujian: ID 1, ID 2
+
+**Hasil pemeriksaan:**
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+
+**Catatan hasil pemeriksaan:**
+Basis data `db_pwd_2611500012` dan tabel `tbl_kontak_2611500012` tersedia di phpMyAdmin. Kolom `id` sudah bertipe `INT`, `PRIMARY KEY`, dan `AUTO_INCREMENT`, serta memiliki data kontak untuk bahan uji P14.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:**
+Tidak ada.
