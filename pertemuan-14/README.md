@@ -421,3 +421,89 @@ Saat UPDATE gagal dan `$idUpdateValid` bernilai `true`, parameter `id` tetap dis
 
 **Catatan kendala:**
 Tidak ada.
+## I.1 Penyimpanan Nilai Masukan ke Session
+**Hasil pemeriksaan kode:**
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Catatan hasil pemeriksaan:**
+Setiap jalur kegagalan validasi maupun proses UPDATE menyimpan `$oldInput` ke `$_SESSION["old_input"]` agar nilai yang baru diketik pengguna tidak hilang saat redirect.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada.
+
+## I.2 Pengambilan Nilai Masukan dari Session
+**Hasil pemeriksaan kode:**
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+
+**Catatan hasil pemeriksaan:**
+`$oldInput` dan `$hasOldInput = isset($_SESSION["old_input"])` diambil sebelum `unset($_SESSION["old_input"])` dan sebelum penentuan sumber nilai formulir.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada.
+
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+
+**Catatan hasil pemeriksaan:**
+`$nilaiForm` dan `$minatForm` memakai kondisi `($recordDitemukan && !$hasOldInput)` sehingga nilai session diprioritaskan setelah proses gagal.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada.
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+**Data record yang diuji:**
+- ID record: 1
+- Nama: Record Uji
+
+**Hasil pengujian:**
+- Nama: Sesuai
+- Email: Sesuai
+- Semester: Sesuai
+- Tanggal: Sesuai
+- Radio jenis pesan: Sesuai
+- Checkbox minat: Sesuai
+- Select program studi: Sesuai
+- Pesan: Sesuai
+
+**Catatan hasil pengujian:**
+Saat dikirim nilai semester tidak valid (misalnya `0`) pada formulir edit, browser kembali ke halaman edit dengan pesan error dan seluruh nilai input, radio, checkbox, serta select tetap bertahan.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada.
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+**Hasil pengujian primary key tidak valid:**
+- ID yang diuji: `0` / `-90`
+- Pesan kesalahan: Ditampilkan
+- Formulir: Diblokir
+
+**Hasil pengujian record tidak ditemukan:**
+- ID yang diuji: `999`
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+Primary key tidak valid memunculkan pesan error dan memblokir formulir, sedangkan ID positif yang tidak ada di tabel menampilkan pesan data tidak ditemukan tanpa tombol `Simpan Perubahan`.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada.

@@ -69,7 +69,7 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P14 (Bagian E, F, G, & H): Memproses permintaan POST, validasi, UPDATE, dan PRG.
+// P14 (Bagian E, F, G, H, & I): Memproses permintaan POST, validasi, UPDATE, PRG, dan old_input.
 $errors = [];
 $aksi = "";
 $idUpdateValid = false;
@@ -178,7 +178,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan" => $pesan
     ];
 
-    // F.5 & G: Penanganan hasil validasi, penyimpanan UPDATE, dan pemeliharaan CREATE.
+    // I.5a: Jika aksi UPDATE namun primary key tidak valid, kosongkan old_input dan aktifkan blokir_form.
+    if ($aksi === "update" && !$idUpdateValid) {
+        $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+        $_SESSION["old_input"] = [];
+        $_SESSION["blokir_form"] = true;
+        unset($_SESSION["status_validasi"]);
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    // F.5, G, & I.1: Penanganan hasil validasi, penyimpanan UPDATE, dan pemeliharaan CREATE.
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
@@ -201,6 +211,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             mysqli_stmt_close($stmtCek);
         }
 
+        // I.5b: Jika record tidak ditemukan atau tidak dapat diperiksa.
         if (!$recordAda) {
             $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
             $_SESSION["old_input"] = $oldInput;
@@ -300,10 +311,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-// H.5: Mengambil pesan sementara dan status blokir dari session setelah redirect.
+// I.2: Mengambil kembali pesan sementara dan nilai masukan dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);
 $blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
@@ -316,11 +328,11 @@ unset($_SESSION["blokir_form"]);
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// I.3: Menentukan sumber nilai awal formulir berdasarkan kondisi pemrosesan.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
 
-// Mengubah data minat dari database menjadi larik.
-$minatForm = $recordDitemukan
+// I.3: Mengubah data minat dari database menjadi larik bila tidak ada old_input.
+$minatForm = ($recordDitemukan && !$hasOldInput)
     ? array_map("trim", explode(",", $dataEdit["minat"]))
     : ($oldInput["minat"] ?? []);
 
