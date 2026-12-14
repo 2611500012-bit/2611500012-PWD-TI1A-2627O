@@ -69,32 +69,49 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P12: Mengambil dan memvalidasi data formulir.
+// P14 (Bagian E & F): Memproses permintaan POST, normalisasi, dan validasi data.
 $errors = [];
+$aksi = "";
+$idUpdateValid = false;
+$idUpdate = null;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $nama = is_string($_POST["nama"] ?? null)
-        ? trim($_POST["nama"])
-        : "";
-    $email = is_string($_POST["email"] ?? null)
-        ? trim($_POST["email"])
-        : "";
-    $semesterForm = is_string($_POST["semester"] ?? null)
-        ? trim($_POST["semester"])
-        : "";
-    $tanggal = is_string($_POST["tanggal"] ?? null)
-        ? trim($_POST["tanggal"])
-        : "";
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-        ? trim($_POST["jenis_pesan"])
-        : "";
-    $prodi = is_string($_POST["prodi"] ?? null)
-        ? trim($_POST["prodi"])
-        : "";
-    $pesan = is_string($_POST["pesan"] ?? null)
-        ? trim($_POST["pesan"])
+    $aksi = is_string($_POST["aksi"] ?? null)
+        ? trim($_POST["aksi"])
         : "";
 
+    if (!in_array($aksi, ["tambah", "update"], true)) {
+        $errors[] = "Aksi formulir tidak dikenali.";
+    }
+
+    if ($aksi === "update") {
+        $idUpdateMentah = is_string($_POST["id"] ?? null)
+            ? trim($_POST["id"])
+            : "";
+
+        $idUpdate = filter_var(
+            $idUpdateMentah,
+            FILTER_VALIDATE_INT,
+            ["options" => ["min_range" => 1]]
+        );
+
+        if ($idUpdate === false) {
+            $errors[] = "ID data yang akan diperbarui tidak valid.";
+        } else {
+            $idUpdateValid = true;
+        }
+    }
+
+    // F.1: Mengambil dan menormalisasi data teks dari formulir tambah maupun edit.
+    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
+
+    // F.1 & F.2: Mengambil, membatasi pilihan, dan menghapus duplikasi checkbox minat.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];
     if (is_array($minatInput)) {
@@ -104,7 +121,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     }
+    $minatValid = array_values(array_unique($minatValid));
 
+    // F.3: Validasi sisi peladen (diperbarui di P14).
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
     }
@@ -147,6 +166,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
+    // F.4: Menyusun 8 nilai masukan untuk ditampilkan kembali jika validasi atau penyimpanan gagal.
     $oldInput = [
         "nama" => $nama,
         "email" => $email,
@@ -158,11 +178,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan" => $pesan
     ];
 
+    // F.5: Penanganan kesalahan validasi & pemisahan cabang UPDATE / CREATE.
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
+    } elseif ($aksi === "update") {
+        // Proses UPDATE dikembangkan pada Bagian G.
+        $_SESSION["form_errors"] = ["Data tervalidasi. Proses penyimpanan UPDATE akan dilanjutkan pada Bagian G."];
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
     } else {
+        // Proses CREATE tetap dipertahankan.
         $minat = implode(", ", $minatValid);
 
         $sqlInsert = "INSERT INTO tbl_kontak_2611500012
@@ -203,7 +230,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    header("Location: index.php#contact");
+    $redirectUrl = ($aksi === "update" && $idUpdateValid)
+        ? "index.php?id=" . $idUpdate . "#contact"
+        : "index.php#contact";
+    header("Location: " . $redirectUrl);
     exit;
 }
 

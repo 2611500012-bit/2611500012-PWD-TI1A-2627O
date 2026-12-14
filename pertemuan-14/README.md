@@ -195,3 +195,79 @@ Pengujian dilakukan langsung lewat peramban pada formulir edit dan percobaan par
 - Penyimpanan perubahan ke basis data: Belum dilakukan (dilanjutkan pada tahap berikutnya)
 
 **Catatan:** Seluruh pemeriksaan awal pada Bagian E berfungsi sesuai alur sebelum masuk ke penyimpanan UPDATE.
+## F.1 Pengambilan Data Masukan Formulir
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `prodi`, dan `pesan`
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+
+**Hasil pemeriksaan aktual:**
+Seluruh field formulir diambil dari `$_POST` menggunakan `is_string()` + `trim()`, dan `minat` disaring agar hanya menerima `HTML` atau `CSS` tanpa duplikasi[cite: 24, 25].
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## F.2 Normalisasi Data Masukan
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+
+**Hasil pemeriksaan aktual:**
+Spasi berlebih pada input teks dibersihkan dengan `trim()`, dan larik checkbox dinormalisasi memakai `array_values(array_unique($minatValid))` di dalam blok POST[cite: 25].
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## F.3 Validasi Data Masukan
+- Validasi sisi peladen telah disesuaikan untuk memeriksa `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`[cite: 26, 27].
+
+**Hasil pemeriksaan aktual:**
+- Nama: Sesuai
+- Email: Sesuai
+- Semester: Sesuai
+- Tanggal: Sesuai
+- Jenis pesan: Sesuai
+- Minat: Sesuai
+- Program studi: Sesuai
+- Pesan: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## F.4 Penyusunan Nilai Masukan
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`[cite: 27].
+
+**Hasil pemeriksaan aktual:**
+Larik `$oldInput` memuat lengkap 8 kunci sesuai nama field formulir menggunakan `$semesterForm` dan `$minatValid`[cite: 27].
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## F.5 Penanganan Kesalahan Validasi
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan[cite: 28].
+
+**Hasil pemeriksaan aktual:**
+Percabangan `if (count($errors) > 0) ... elseif ($aksi === "update") ... else ...` sudah tersusun rapi sehingga error dan `$oldInput` disimpan ke session sebelum redirect[cite: 28].
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
