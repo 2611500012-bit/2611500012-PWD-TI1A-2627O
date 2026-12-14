@@ -69,7 +69,7 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P14 (Bagian E & F): Memproses permintaan POST, normalisasi, dan validasi data.
+// P14 (Bagian E, F, & G): Memproses permintaan POST, validasi, dan penyimpanan UPDATE.
 $errors = [];
 $aksi = "";
 $idUpdateValid = false;
@@ -178,16 +178,77 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan" => $pesan
     ];
 
-    // F.5: Penanganan kesalahan validasi & pemisahan cabang UPDATE / CREATE.
+    // F.5 & G: Penanganan hasil validasi, penyimpanan UPDATE, dan pemeliharaan CREATE.
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } elseif ($aksi === "update") {
-        // Proses UPDATE dikembangkan pada Bagian G.
-        $_SESSION["form_errors"] = ["Data tervalidasi. Proses penyimpanan UPDATE akan dilanjutkan pada Bagian G."];
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
+        // G.1: Memastikan primary key valid benar-benar menunjuk record yang ada.
+        $sqlCek = "SELECT id FROM tbl_kontak_2611500012 WHERE id = ?";
+        $stmtCek = mysqli_prepare($koneksi, $sqlCek);
+        $recordAda = false;
+
+        if ($stmtCek) {
+            mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+            if (mysqli_stmt_execute($stmtCek)) {
+                $hasilCek = mysqli_stmt_get_result($stmtCek);
+                $recordAda = ($hasilCek && mysqli_num_rows($hasilCek) === 1);
+                if ($hasilCek) {
+                    mysqli_free_result($hasilCek);
+                }
+            }
+            mysqli_stmt_close($stmtCek);
+        }
+
+        if (!$recordAda) {
+            $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        } else {
+            // G.2: Menyusun kueri UPDATE pada satu tabel.
+            $minat = implode(", ", $minatValid);
+            $sqlUpdate = "UPDATE tbl_kontak_2611500012
+                SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+                WHERE id = ?";
+
+            // G.3: Menyiapkan kueri UPDATE menggunakan mysqli_prepare().
+            $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+            if ($stmtUpdate) {
+                // G.4: Mengikat 9 parameter menggunakan mysqli_stmt_bind_param().
+                mysqli_stmt_bind_param(
+                    $stmtUpdate,
+                    "ssisssssi",
+                    $nama,
+                    $email,
+                    $semesterValid,
+                    $tanggal,
+                    $jenisPesan,
+                    $minat,
+                    $prodi,
+                    $pesan,
+                    $idUpdate
+                );
+
+                // G.5: Menjalankan kueri UPDATE menggunakan mysqli_stmt_execute().
+                if (mysqli_stmt_execute($stmtUpdate)) {
+                    $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+                    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+                } else {
+                    $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+                    $_SESSION["old_input"] = $oldInput;
+                    unset($_SESSION["status_validasi"]);
+                }
+
+                mysqli_stmt_close($stmtUpdate);
+            } else {
+                // G.6: Menangani kegagalan persiapan statement UPDATE.
+                $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+                $_SESSION["old_input"] = $oldInput;
+                unset($_SESSION["status_validasi"]);
+            }
+        }
     } else {
         // Proses CREATE tetap dipertahankan.
         $minat = implode(", ", $minatValid);

@@ -271,3 +271,86 @@ Percabangan `if (count($errors) > 0) ... elseif ($aksi === "update") ... else ..
 
 **Catatan kendala:**
 Tidak ada.
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2611500012`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+
+**Hasil pemeriksaan aktual:**
+Keberadaan record diperiksa lebih dulu lewat `SELECT id FROM tbl_kontak_2611500012 WHERE id = ?` dengan binding integer `$idUpdate` sebelum kueri UPDATE dijalankan.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_2611500012`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8 (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`)
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+Kueri UPDATE menyasar satu tabel `tbl_kontak_2611500012` dengan 8 kolom yang diubah dan filter `WHERE id = ?`.
+
+**Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+Statement UPDATE disiapkan memakai `mysqli_prepare($koneksi, $sqlUpdate)` dan disimpan ke `$stmtUpdate`.
+
+**Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+Seluruh 9 parameter terikat sesuai urutan placeholder SQL dengan tipe `"ssisssssi"`.
+
+**Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:**
+Eksekusi UPDATE dicek dengan `mysqli_stmt_execute($stmtUpdate)` lalu statement ditutup dengan `mysqli_stmt_close($stmtUpdate)`.
+
+**Status:** Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:**
+Seluruh kondisi berhasil maupun gagal pada pemeriksaan record, `mysqli_prepare()`, dan `mysqli_stmt_execute()` sudah ditangani dengan menyimpan pesan ke session dan mempertahankan `$oldInput`, sementara blok `INSERT` pada cabang `else` tetap aman.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+Tidak ada.
